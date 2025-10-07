@@ -1,0 +1,294 @@
+{
+  "name": "JobAgent - 2",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -656,
+        -288
+      ],
+      "id": "726b0ff5-fca9-4fa7-b69e-6998f08b164f",
+      "name": "Get All Seeker Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// -----------------------------\n// 1️⃣ Get job posting safely\n// -----------------------------\nconst jobItems = $items(\"jobs\"); // Name of your Google Sheet Trigger node\nconst jobPosting = jobItems.length > 0 ? jobItems[0].json : {};\nconst roleNeeded = (jobPosting?.[\"Role Needed\"] || \"\").toLowerCase().trim();\n\n// -----------------------------\n// 2️⃣ Get all seekers safely\n// -----------------------------\nconst seekerItems = $items(\"Get All Seeker Data\"); // Name of your Get Rows node\nlet seekers = [];\nif (seekerItems.length > 0) {\n    seekers = seekerItems.map(i => i.json);\n}\n\n// -----------------------------\n// 3️⃣ Deduplicate seekers by Seeker ID\n// -----------------------------\nconst uniqueSeekers = seekers.filter(\n    (v, i, a) => a.findIndex(t => t[\"Seeker ID\"] === v[\"Seeker ID\"]) === i\n);\n\n// -----------------------------\n// 4️⃣ Simplify seekers for matching\n// -----------------------------\nconst simplifiedSeekers = uniqueSeekers.map(s => ({\n    \"Seeker ID\": s[\"Seeker ID\"],\n    \"Preferred Role\": (s[\"Preferred Role\"] || \"\").toLowerCase().trim(),\n    \"Email\": s[\"Email\"] // optional\n}));\n\n// -----------------------------\n// 5️⃣ Split job role into words for broader matching\n// -----------------------------\nconst roleWords = roleNeeded.split(/[\\s,&]+/); // splits by space, comma, or &\n\n// -----------------------------\n// 6️⃣ Filter seekers by role match\n// -----------------------------\nconst matchedSeekers = simplifiedSeekers.filter(s => {\n    const preferredRole = s[\"Preferred Role\"];\n    return roleWords.some(word => word && preferredRole.includes(word));\n});\n\n// -----------------------------\n// 7️⃣ Return final JSON\n// -----------------------------\nreturn [{\n    json: {\n        matched_ids: matchedSeekers.map(s => s[\"Seeker ID\"]),\n        jobPosting,\n        simplifiedSeekers\n    }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        -304
+      ],
+      "id": "8023716c-7178-4ef8-828c-462319113f50",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -960,
+        -288
+      ],
+      "id": "f9cb6b48-1e6d-470b-bc78-337c578fba3d",
+      "name": "jobs",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "lADUD6U2dl4mHoVx",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Receives the single item with the matched_ids array.\nconst inputData = $input.first().json;\nconst matchedIDs = inputData.matched_ids || [];\n\n// Ensure JobPosting is available for later use (from your existing code output)\nconst jobPosting = inputData.jobPosting || {};\nconst jobID = jobPosting[\"Client ID\"];\n\n// Transform the array of IDs into separate n8n items\nconst outputItems = matchedIDs.map(seekerId => ({\n    json: {\n        \"Matched Seeker ID\": seekerId, // The ID used for the lookup\n        \"JobID\": jobID,               // Passing the Job ID along \n        \"JobPosting\": jobPosting      // Passing the full job details along\n    }\n}));\n\nreturn outputItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -304
+      ],
+      "id": "0ba7dbc5-d469-4026-8dfe-6b35bf008a60",
+      "name": "split matches"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Seeker ID",
+              "lookupValue": "={{ $json[\"Matched Seeker ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        -256
+      ],
+      "id": "9596d69a-7a0a-4923-bb02-fd7a39fa94dd",
+      "name": "Get Seeker Contact Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a professional, full HTML email body for candidate {{ $json.Name }}.\n\nJob Details:\n- Role: {{ $('split matches').item.json.JobPosting[\"Role Needed\"] }}\n- Company: {{ $('split matches').item.json.JobPosting.Company }}\n\nCandidate Details:\n- Preferred Role: {{ $json[\"Preferred Role\"] }}\n- Skills Summary: Write one brief, enthusiastic sentence that highlights how the candidate’s skills ({{ $json.Skills }}) align with the required role.\n\nCRITICAL INSTRUCTIONS:\n- Output ONLY valid, production-ready HTML. Do not use markdown, comments, or explanations. \n- The HTML must include proper <html>, <head>, and <body> tags.\n- The email body should look professional and visually appealing (use inline CSS for styling, suitable for email clients).\n- At the end of the email, include an \"Apply Now\" button using the EXACT HTML snippet below.\n- Do not modify the structure of the button or the href except to insert the correct JobID and Seeker ID values.\n\nButton snippet (must be included exactly as shown, only replace placeholders):\n<div style=\"text-align: center; margin: 30px 0;\">\n  <a href=\"https://rudra3404.app.n8n.cloud/webhook/5791ca6e-5e19-4fdb-94f9-bbdfa5562ecc?job_id={{ $('split matches').item.json.JobID }}&seeker_id={{ $json['Seeker ID'] }}\"\n     style=\"background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;\">\n     🚀 Apply Now\n  </a>\n</div>\n\nWhen the candidate clicks the button, the webhook will save their application and return a confirmation page with this message (use this exact new HTML layout):\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Application Submitted</title>\n  <style>\n    body {\n      font-family: 'Segoe UI', Arial, sans-serif;\n      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);\n      color: #333;\n      text-align: center;\n      padding: 60px 20px;\n      margin: 0;\n    }\n    .card {\n      background: #fff;\n      border-radius: 16px;\n      box-shadow: 0 8px 25px rgba(0,0,0,0.1);\n      display: inline-block;\n      padding: 40px 50px;\n      max-width: 500px;\n      animation: fadeIn 0.8s ease-in-out;\n    }\n    .checkmark {\n      font-size: 64px;\n      color: #4CAF50;\n      margin-bottom: 20px;\n      animation: pop 0.4s ease;\n    }\n    h1 {\n      font-size: 26px;\n      color: #2e7d32;\n      margin-bottom: 10px;\n    }\n    p {\n      font-size: 16px;\n      line-height: 1.6;\n      color: #555;\n      margin-bottom: 20px;\n    }\n    @keyframes fadeIn {\n      from { opacity: 0; transform: translateY(20px); }\n      to { opacity: 1; transform: translateY(0); }\n    }\n    @keyframes pop {\n      0% { transform: scale(0.8); opacity: 0.3; }\n      100% { transform: scale(1); opacity: 1; }\n    }\n    .footer {\n      font-size: 14px;\n      color: #777;\n      margin-top: 25px;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"checkmark\">✅</div>\n    <h1>Application Submitted Successfully!</h1>\n    <p>Thank you for applying, <strong>{{ $json.Name }}</strong>.<br>\n    Your application has been received successfully.</p>\n    <p>We’ll review your profile and get back to you soon. Wishing you the best of luck 🍀</p>\n    <div class=\"footer\">— JobAgent Team</div>\n  </div>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        -256
+      ],
+      "id": "b2dadf73-8fe7-43de-b938-3702a58958d9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -96
+      ],
+      "id": "2cb1c603-67fe-457a-a5e5-4d98e69bc707",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UkAM1mnTrrdQCJtP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get Seeker Contact Data').item.json.Email }}",
+        "subject": "=Exciting Opportunity:{{ $('Get Seeker Contact Data').item.json[\"Preferred Role\"] }}  at {{ $('split matches').item.json.JobPosting.Company }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        -256
+      ],
+      "id": "f17faa8f-b323-4d7f-8c92-fc40bd0fbe92",
+      "name": "Send a message",
+      "webhookId": "ebc5715b-0a49-4a6c-a2c1-b0bd33924f4d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nzb8vLlqLNFxLJ91",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get All Seeker Data": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "split matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "jobs": {
+      "main": [
+        [
+          {
+            "node": "Get All Seeker Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "split matches": {
+      "main": [
+        [
+          {
+            "node": "Get Seeker Contact Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Seeker Contact Data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1ea03d71-1a39-4e7f-af57-e9f9ed826dac",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "4m4W8quP3GhChxmw",
+  "tags": []
+}

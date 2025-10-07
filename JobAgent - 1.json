@@ -1,0 +1,1305 @@
+{
+  "name": "JobAgent - 1",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "JobAgent",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "User Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Client"
+                  },
+                  {
+                    "option": "Seeker"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Enter your Full Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Enter Your email Id"
+            },
+            {
+              "fieldName": "Date Added",
+              "fieldType": "hiddenField",
+              "fieldValue": "={{ (new Date()).toISOString() }}"
+            }
+          ]
+        },
+        "options": {
+          "customCss": "=/* ===========================\n   AI-Powered Modern Theme\n   =========================== */\n\n@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');\n\nbody {\n  margin: 0;\n  padding: 0;\n  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);\n  font-family: 'Poppins', sans-serif;\n  color: #fff;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}\n\n/* Glassmorphic card */\n.ai-card {\n  background: rgba(255, 255, 255, 0.08);\n  backdrop-filter: blur(15px);\n  border-radius: 20px;\n  padding: 40px 60px;\n  box-shadow: 0 0 40px rgba(0, 255, 255, 0.15);\n  text-align: center;\n  max-width: 500px;\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n\n.ai-card:hover {\n  transform: translateY(-5px);\n  box-shadow: 0 0 60px rgba(0, 255, 255, 0.25);\n}\n\n/* Status icon (like ✔ or ⚡) */\n.status-icon {\n  font-size: 64px;\n  color: #00ffff;\n  animation: pulse 1.8s infinite;\n}\n\n@keyframes pulse {\n  0% { text-shadow: 0 0 10px #00ffff; }\n  50% { text-shadow: 0 0 30px #00ffff; }\n  100% { text-shadow: 0 0 10px #00ffff; }\n}\n\n/* Headings and text */\nh1 {\n  font-size: 28px;\n  margin-bottom: 10px;\n  letter-spacing: 1px;\n  color: #fff;\n  text-transform: uppercase;\n}\n\np {\n  color: #b2ebf2;\n  font-size: 16px;\n  line-height: 1.6;\n  margin-bottom: 10px;\n}\n\n/* Highlighted elements */\n.highlight {\n  color: #00ffff;\n  font-weight: 500;\n}\n\n/* Subtle footer text */\n.footer {\n  margin-top: 25px;\n  font-size: 14px;\n  opacity: 0.7;\n}\n\n/* Button style (optional) */\n.ai-btn {\n  display: inline-block;\n  margin-top: 20px;\n  padding: 12px 30px;\n  background: linear-gradient(90deg, #00ffff, #007bff);\n  color: #000;\n  font-weight: 600;\n  border-radius: 30px;\n  text-decoration: none;\n  transition: all 0.3s ease;\n}\n\n.ai-btn:hover {\n  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);\n  transform: scale(1.05);\n}\n\n/* Glow border for futuristic vibe */\n.ai-border-glow {\n  border: 2px solid rgba(0, 255, 255, 0.4);\n  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);\n  border-radius: 20px;\n  padding: 25px;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -1136,
+        0
+      ],
+      "id": "c4c80f49-ac4a-485f-bb24-60042d5d50e8",
+      "name": "On form submission",
+      "webhookId": "7b7f6a12-c5e2-40a6-8ee7-8997d4b33f70"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['User Type'] }}",
+                    "rightValue": "Client",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "16650f3e-3bcd-4545-ad8c-75b4b3c11291"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bf43ee02-17b6-4b26-ad99-7bd1612d15bc",
+                    "leftValue": "={{ $json[\"User Type\"] }}",
+                    "rightValue": "Seeker",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -544,
+        0
+      ],
+      "id": "6c5d38d8-1ffa-4d5f-a17d-3fcecd064ffb",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Company": "={{ $json.Company }}",
+            "Role Needed": "={{ $json['Role Needed'] }}",
+            "Client ID": "=",
+            "User Type": "={{ $json['User Type'] }}",
+            "Date": "={{ $json.Date }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client ID",
+              "displayName": "Client ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role Needed",
+              "displayName": "Role Needed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User Type",
+              "displayName": "User Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        288,
+        -144
+      ],
+      "id": "76c75f44-0992-4fc7-817a-4df325819cd7",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const incomingItem = $input.all()[0];\nconst googleSheetNodeName = 'Append row in sheet';\n\ntry {\n    const appendOutput = $(googleSheetNodeName).item.json;\n    const rowIndex = appendOutput?.n8nSheetRowIndex;\n\n    // If rowIndex exists, use it, else fallback to timestamp\n    const newClientId = rowIndex ? 'C-' + rowIndex : 'C-' + Date.now();\n\n    incomingItem.json[\"Client ID\"] = newClientId; \n} catch (e) {\n    console.error(`Error generating Client ID: ${e.message}`);\n    incomingItem.json[\"Client ID\"] = 'C-ERROR-' + Date.now();\n}\n\nreturn [incomingItem];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        -144
+      ],
+      "id": "ca2aa234-c80a-475e-ad1e-7d7f740b7146",
+      "name": "Code in JavaScript",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "resumeFile",
+        "name": "resumeFile",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1Q8MjiM1Iabn8ZBGIzsKAN3VFanVMbbsW",
+          "mode": "list",
+          "cachedResultName": "Seekers Resume",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1Q8MjiM1Iabn8ZBGIzsKAN3VFanVMbbsW"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        64,
+        336
+      ],
+      "id": "c5d6f081-39c3-481e-9042-23371c289176",
+      "name": "Upload Resume",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "1brJZHSp5ONm7Qxd",
+          "name": "google auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "photoFile",
+        "name": "photoFile",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1ma9xzIkcnCEfy-1T1m9VAD95r7Zvt2Am",
+          "mode": "list",
+          "cachedResultName": "Seekers Photograph",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1ma9xzIkcnCEfy-1T1m9VAD95r7Zvt2Am"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        64,
+        592
+      ],
+      "id": "a0878fe8-9244-48d5-88f1-bac284a9c4bb",
+      "name": "Upload Photo",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "1brJZHSp5ONm7Qxd",
+          "name": "google auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { photo_link: $json.webViewLink } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        624
+      ],
+      "id": "b25688f9-4117-432a-a406-9099742aae16",
+      "name": "Get photo link"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { resume_link: $json.webViewLink } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        256
+      ],
+      "id": "264e1b48-1246-424a-92c1-9ca42c17e595",
+      "name": "Get resume link"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Resume ": "={{ $json.resume_link }}",
+            "Photo": "={{ $json.photo_link }}",
+            "Preferred Role": "={{ $json[\"Preferred Role\"] }}",
+            "Date ": "={{ $json.Date }}",
+            "User Type": "={{ $json[\"User Type\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Photo",
+              "displayName": "Photo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resume ",
+              "displayName": "Resume ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Role",
+              "displayName": "Preferred Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User Type",
+              "displayName": "User Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        176
+      ],
+      "id": "5db2edc5-4f97-4c02-8a1b-d9522da1f934",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all the input data items\nconst inputItems = $input.all();\n\n// Assuming there's only one item, modify it to add the seeker_id\nif (inputItems.length > 0) {\n    inputItems[0].json.seeker_id = 'S-' + Date.now();\n}\n\nreturn inputItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        304
+      ],
+      "id": "8689ae89-8a3f-42f0-b892-da7dfe6a8bca",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Client ID": "={{ $json['Client ID'] }}",
+            "Name": "={{ $json.Name }}",
+            "Company": "={{ $json.Company }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Client ID",
+              "displayName": "Client ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role Needed",
+              "displayName": "Role Needed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Type",
+              "displayName": "User Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -80
+      ],
+      "id": "93c0166d-0f61-41bf-8790-ae45f7aaeedd",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Seeker ID": "={{ $json.seeker_id }}",
+            "Name": "={{ $json.Name }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Photo",
+              "displayName": "Photo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resume ",
+              "displayName": "Resume ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Role",
+              "displayName": "Preferred Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1296,
+        304
+      ],
+      "id": "4318e25c-cb4f-47dd-a9d2-b59a7a8bbba1",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Company ",
+              "placeholder": "Enter Your Organization's Name"
+            },
+            {
+              "fieldLabel": "Role Needed ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "GenAI and AgenticAI developer"
+                  },
+                  {
+                    "option": "Data Scientist"
+                  },
+                  {
+                    "option": "Python Developer"
+                  },
+                  {
+                    "option": "Data Analyst"
+                  },
+                  {
+                    "option": "Full Stack Developer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "customCss": ":root {\n\t/* ===========================\n\t   🌐 Typography\n\t=========================== */\n\t--font-family: 'Poppins', 'Inter', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-medium: 500;\n\t--font-weight-bold: 600;\n\t--font-size-body: 14px;\n\t--font-size-label: 15px;\n\t--font-size-header: 22px;\n\t--font-size-subheader: 16px;\n\t--font-size-link: 14px;\n\t--font-size-small: 12px;\n\t--font-size-large: 28px;\n\n\t/* ===========================\n\t   🎨 Colors — Futuristic Palette\n\t=========================== */\n\t--color-background: #0f172a; /* Deep navy */\n\t--color-surface: rgba(255, 255, 255, 0.05); /* Glass layer */\n\t--color-surface-hover: rgba(255, 255, 255, 0.1);\n\t--color-border: rgba(255, 255, 255, 0.15);\n\t--color-shadow: rgba(0, 255, 255, 0.1);\n\n\t--color-primary: #00e0ff; /* Cyan glow */\n\t--color-primary-hover: #00ffff;\n\t--color-secondary: #7b61ff; /* Purple accent */\n\t--color-accent: #00ffaa; /* Neon green tint */\n\t--color-danger: #ff5f6d;\n\t--color-warning: #ffb347;\n\t--color-success: #10ffcb;\n\n\t--color-text-primary: #e2e8f0;\n\t--color-text-secondary: #a1a1aa;\n\t--color-text-faint: #6b7280;\n\t--color-link: #00e0ff;\n\n\t/* ===========================\n\t   💡 Effects / Glow / Gradients\n\t=========================== */\n\t--gradient-primary: linear-gradient(90deg, #00e0ff, #7b61ff);\n\t--gradient-accent: linear-gradient(135deg, #00ffaa, #00e0ff);\n\t--gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);\n\t--shadow-glow: 0 0 25px rgba(0, 255, 255, 0.4);\n\t--shadow-hover: 0 0 40px rgba(123, 97, 255, 0.35);\n\n\t/* ===========================\n\t   🧩 Components\n\t=========================== */\n\t--card-bg: var(--color-surface);\n\t--card-border: var(--color-border);\n\t--card-shadow: var(--shadow-glow);\n\t--input-bg: rgba(255, 255, 255, 0.05);\n\t--input-border: rgba(255, 255, 255, 0.1);\n\t--input-text: #e2e8f0;\n\t--input-focus: var(--color-primary);\n\t--button-bg: var(--gradient-primary);\n\t--button-text: #ffffff;\n\t--button-hover-shadow: 0 0 30px rgba(0, 255, 255, 0.5);\n\n\t/* ===========================\n\t   🧱 Border Radii / Spacing\n\t=========================== */\n\t--border-radius-card: 16px;\n\t--border-radius-input: 10px;\n\t--border-radius-button: 30px;\n\t--padding-section: 32px;\n\t--padding-card: 24px;\n\t--gap: 20px;\n\n\t/* ===========================\n\t   📏 Dimensions\n\t=========================== */\n\t--container-max-width: 960px;\n\t--input-height: 48px;\n\t--button-height: 50px;\n\t--card-width: 420px;\n\n\t/* ===========================\n\t   ⚙️ Animation / Transitions\n\t=========================== */\n\t--transition-fast: 0.25s ease;\n\t--transition-medium: 0.4s ease;\n\t--transition-smooth: all var(--transition-medium);\n\t--hover-scale: scale(1.03);\n\n\t/* ===========================\n\t   🧠 Other\n\t=========================== */\n\t--blur-bg: blur(15px);\n\t--opacity-muted: 0.75;\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        -144
+      ],
+      "id": "c0c82f2f-56ed-4a5c-b292-66ff358b4810",
+      "name": "Client Side",
+      "webhookId": "f62fb955-63f2-4fe2-a8ec-32603d4e3b2e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f8088ec-48b1-41e4-8a83-acdd8c18091f",
+              "name": "User Type",
+              "value": "={{ $('Switch').item.json['User Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5aa55ff8-d8a9-45ec-b66a-3b0b12fd055c",
+              "name": "Name",
+              "value": "={{ $('Switch').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "0409d044-2d0f-49f3-996d-4e85281b67f8",
+              "name": "Email",
+              "value": "={{ $('Switch').item.json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "8385a8dc-f174-4573-b95d-9333e5f6c4d0",
+              "name": "Date",
+              "value": "={{ $('Switch').item.json.Date }}",
+              "type": "string"
+            },
+            {
+              "id": "24004017-9df9-4572-af9d-47158f25b6bf",
+              "name": "Company",
+              "value": "={{ $json['Company '] }}",
+              "type": "string"
+            },
+            {
+              "id": "7bc9e7c3-f13f-4624-a6dd-cb4d5ecce870",
+              "name": "Role Needed",
+              "value": "={{ $json['Role Needed '] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -144
+      ],
+      "id": "88bb24c6-9c40-4e48-82b5-5e9505ec3b74",
+      "name": "All Client Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b726189-9c10-4e25-b33f-0ffe0006f77c",
+              "name": "User Type",
+              "value": "={{ $json['User Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b4f81635-944b-4542-b96e-a216505e0e16",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "053e808e-77b5-4f3c-a856-57f3d5ad9c82",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "fb9b9044-f137-4e59-8439-afc9abfeeddf",
+              "name": "Date",
+              "value": "={{ $json['Date Added'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -832,
+        0
+      ],
+      "id": "a3ec62c4-6184-4fcd-996a-bea2edd759ad",
+      "name": "Inital Data"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "resumeFile",
+              "fieldType": "file"
+            },
+            {
+              "fieldLabel": "photoFile",
+              "fieldType": "file"
+            },
+            {
+              "fieldLabel": "Preferred Role",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "GenAI and AgenticAI developer"
+                  },
+                  {
+                    "option": "Data Scientist"
+                  },
+                  {
+                    "option": "Python Developer"
+                  },
+                  {
+                    "option": "Data Analyst"
+                  },
+                  {
+                    "option": "Full Stack Developer"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "customCss": ":root {\n\t/* ===========================\n\t   🌐 Typography\n\t=========================== */\n\t--font-family: 'Inter', 'Poppins', sans-serif;\n\t--font-weight-light: 300;\n\t--font-weight-normal: 400;\n\t--font-weight-medium: 500;\n\t--font-weight-bold: 600;\n\n\t--font-size-body: 14px;\n\t--font-size-label: 15px;\n\t--font-size-header: 22px;\n\t--font-size-subheader: 16px;\n\t--font-size-link: 14px;\n\t--font-size-small: 12px;\n\t--font-size-large: 28px;\n\n\t/* ===========================\n\t   🎨 Colors — Modern AI Palette (Light Mode)\n\t=========================== */\n\t--color-background: #f8fafc;\n\t--color-surface: #ffffff;\n\t--color-surface-glass: rgba(255, 255, 255, 0.7);\n\t--color-border: rgba(0, 0, 0, 0.08);\n\t--color-border-strong: rgba(0, 0, 0, 0.15);\n\t--color-shadow: rgba(0, 0, 0, 0.08);\n\n\t--color-primary: #6a5af9; /* AI Purple */\n\t--color-primary-hover: #7d6dfd;\n\t--color-accent: #00bcd4; /* Cyan Accent */\n\t--color-accent-hover: #00d8ff;\n\t--color-success: #00c48c;\n\t--color-warning: #ffb547;\n\t--color-danger: #ff6d6d;\n\n\t--color-text-primary: #1e293b;\n\t--color-text-secondary: #4b5563;\n\t--color-text-faint: #9ca3af;\n\t--color-link: var(--color-primary);\n\t--color-link-hover: var(--color-accent);\n\n\t/* ===========================\n\t   🌈 Gradients / Glows\n\t=========================== */\n\t--gradient-primary: linear-gradient(90deg, #6a5af9 0%, #00bcd4 100%);\n\t--gradient-accent: linear-gradient(135deg, #00bcd4, #6a5af9);\n\t--gradient-surface: linear-gradient(145deg, #ffffff, #f3f6ff);\n\t--shadow-glow: 0 0 15px rgba(106, 90, 249, 0.25);\n\t--shadow-hover: 0 0 30px rgba(0, 188, 212, 0.35);\n\n\t/* ===========================\n\t   🧩 Components\n\t=========================== */\n\t--card-bg: var(--color-surface);\n\t--card-border: var(--color-border);\n\t--card-shadow: 0 8px 25px var(--shadow);\n\t--card-hover-shadow: 0 10px 35px rgba(0, 188, 212, 0.15);\n\n\t--input-bg: var(--color-surface);\n\t--input-border: var(--color-border);\n\t--input-text: var(--color-text-primary);\n\t--input-focus: var(--color-primary);\n\n\t--button-bg: var(--gradient-primary);\n\t--button-text: #ffffff;\n\t--button-hover-shadow: var(--shadow-hover);\n\n\t/* ===========================\n\t   🧱 Border Radii / Spacing\n\t=========================== */\n\t--border-radius-card: 16px;\n\t--border-radius-input: 10px;\n\t--border-radius-button: 30px;\n\t--border-radius-pill: 9999px;\n\n\t--padding-container-top: 40px;\n\t--padding-card: 28px;\n\t--gap: 20px;\n\t--spacing-xs: 6px;\n\t--spacing-sm: 12px;\n\t--spacing-md: 20px;\n\t--spacing-lg: 32px;\n\n\t/* ===========================\n\t   📏 Dimensions\n\t=========================== */\n\t--container-width: 520px;\n\t--submit-btn-height: 48px;\n\t--input-height: 46px;\n\t--checkbox-size: 18px;\n\n\t/* ===========================\n\t   ⚙️ Animations / Effects\n\t=========================== */\n\t--transition-fast: 0.25s ease;\n\t--transition-medium: 0.4s ease;\n\t--hover-scale: scale(1.03);\n\t--blur-glass: blur(10px);\n\n\t/* ===========================\n\t   🧠 Extras / Others\n\t=========================== */\n\t--opacity-muted: 0.8;\n\t--box-shadow-card: 0px 4px 18px var(--shadow);\n\t--focus-ring: 0 0 0 3px rgba(106, 90, 249, 0.3);\n}\n"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        -208,
+        368
+      ],
+      "id": "05fb8552-8d0f-40ee-b1b4-e2e7733e7d7f",
+      "name": "Seeker Side",
+      "webhookId": "6bcc9d02-1920-401b-b130-ebc770ad44d0"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e437e84-982e-4ee6-96fe-d15bf87d8f9a",
+              "name": "User Type",
+              "value": "={{ $json['User Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ad0b32bf-2fd7-4a9c-bfaa-3417c83f0220",
+              "name": "Name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "eca379b8-2558-4b02-ad34-74ea338b5fde",
+              "name": "Email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "81a17b25-dd26-4d3e-ab24-1da1dd35e091",
+              "name": "Date",
+              "value": "={{ $json.Date }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        160
+      ],
+      "id": "052c90f7-10a3-4408-869f-578b4a62969e",
+      "name": "Seeker Initial"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        432,
+        416
+      ],
+      "id": "f3b07124-196a-4d53-8b7e-43b515c00669",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        592,
+        288
+      ],
+      "id": "4302d1a7-5d1b-4aec-a6ab-1b7ba4b58fab",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputs = $input.all();\n\n// Collect all inputs defensively\nlet mergedItem = {};\nfor (const input of inputs) {\n  mergedItem = { ...mergedItem, ...(input.json || {}) };\n}\n\n// Ensure explicit keys are present\nmergedItem.resume_link = mergedItem.resume_link || null;\nmergedItem.photo_link = mergedItem.photo_link || null;\n\n// Return merged seeker record\nreturn [{ json: mergedItem }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        464
+      ],
+      "id": "968d4958-8659-457d-96fc-39db815dfc76",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "=Thank you, {{ $json.Name }}!",
+        "completionMessage": "=Your registration is complete. We have successfully received your profile and files.\n\nYour unique Seeker ID is: {{ $json[\"Seeker ID\"] }}\n\nPlease save this ID for future reference.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1504,
+        304
+      ],
+      "id": "35880edb-6150-4047-aed6-8b9dc7e6518f",
+      "name": "Form",
+      "webhookId": "ca3abef3-54e4-4bc9-9bdf-af8c6b3e902b"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "=Thank you for submitting your request, {{ $json.Name }}!",
+        "completionMessage": "=Your details have been successfully registered. A recruiter will be in touch shortly.\n\nYour unique Client ID is: {{ $json[\"Client ID\"] }}\n\nPlease save this ID for tracking purposes.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        -80
+      ],
+      "id": "bc69f7a4-b568-4349-915b-a232528ba5a8",
+      "name": "Form1",
+      "webhookId": "643f09f0-1a51-42d8-af8e-d7ed09190b7a"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Inital Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Client Side",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Seeker Initial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Photo": {
+      "main": [
+        [
+          {
+            "node": "Get photo link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Resume": {
+      "main": [
+        [
+          {
+            "node": "Get resume link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get photo link": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get resume link": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Side": {
+      "main": [
+        [
+          {
+            "node": "All Client Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Client Data": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inital Data": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seeker Side": {
+      "main": [
+        [
+          {
+            "node": "Upload Resume",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Photo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Seeker Initial": {
+      "main": [
+        [
+          {
+            "node": "Seeker Side",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Form1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b74e5a16-c8c7-43ff-8110-eb04485dad5e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "ctEhny1yCrG0MP4g",
+  "tags": []
+}

@@ -1,0 +1,600 @@
+{
+  "name": "JobAgent - 4",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1232,
+        -320
+      ],
+      "id": "801ca683-57cc-4189-95bd-f19e33087bf2",
+      "name": "Schedule Trigger",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Client ID",
+              "lookupValue": "={{ $json[\"Job ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        112
+      ],
+      "id": "a2402f54-cdd9-4abb-b16e-11a18c66a6fd",
+      "name": "Client Info",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Seeker ID",
+              "lookupValue": "={{ $('GroupById').item.json.SeekerIDs }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        32
+      ],
+      "id": "b426b2fa-678d-42e3-9455-406cae13a4b1",
+      "name": "Seeker Info",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1836554641,
+          "mode": "list",
+          "cachedResultName": "The 'Pending Applications' Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1836554641"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Client Notified"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -912,
+        -224
+      ],
+      "id": "75510d9b-dbc0-4017-856d-012089095ceb",
+      "name": "Pending Application",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst groupedData = {};\n\n// Iterate over every application item\nitems.forEach(item => {\n    // IMPORTANT: Use the exact column header from your 'Pending Applications' sheet.\n    const jobId = item.json[\"Job ID\"]; \n    const seekerId = item.json[\"Seeker ID\"]; // Assuming this is the correct column name\n\n    // If this Job ID hasn't been seen yet, initialize the structure\n    if (!groupedData[jobId]) {\n        groupedData[jobId] = {\n            \"JobID\": jobId,\n            \"SeekerIDs\": [], // List of Seeker IDs for B.2 lookup\n            \"Applications\": [] // List of raw application records\n        };\n    }\n\n    // Add the current seeker's details to the appropriate group\n    groupedData[jobId].SeekerIDs.push(seekerId);\n    groupedData[jobId].Applications.push(item.json);\n});\n\n// Convert the structured object back into an array of items for n8n to process\nreturn Object.values(groupedData).map(jobGroup => ({ \n    json: jobGroup \n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -128
+      ],
+      "id": "83c9a12c-af13-48ee-8b22-96b50bf9952f",
+      "name": "GroupById"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst uniqueApplications = new Map();\nconst outputItems = [];\n\nitems.forEach(item => {\n    // Create a unique key by combining the Job ID and Seeker ID\n    const jobId = item.json[\"Job ID\"];\n    const seekerId = item.json[\"Seeker ID\"];\n    const uniqueKey = `${jobId}_${seekerId}`;\n\n    // If this specific JobID/SeekerID pair has not been seen yet, add it to the output\n    if (!uniqueApplications.has(uniqueKey)) {\n        uniqueApplications.set(uniqueKey, true);\n        outputItems.push({ json: item.json });\n    }\n});\n\nreturn outputItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -624,
+        -160
+      ],
+      "id": "a9ca22fd-a8c9-4de0-8616-7bf5e7a3d9e2",
+      "name": "De-duplicator"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\"You are a Resume Scorer. Analyze the provided resume and the Job Role and give a fit score out of 100. Your response must strictly be formatted as 'Score: [Number]\\nRationale: [One concise sentence justification].' DO NOT include any other text, markdown, or commentary.\"\nresume :  {{ $json[\"Resume \"] }}\nob Role Requirements: {{ $('Client Info').item.json[\"Role Needed\"] }}\n[NOTE: GIVE ME TWO VARIAVLES ONE IS SCORE(ONLY THE NUMERICAL SCORE OF THE RESUME AND REVIEW(ONLY THE TEXT RATIONALE OF THE RESUME))]",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        48
+      ],
+      "id": "cc66c991-3ff7-4367-ab6b-885c3df3b4e7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        176,
+        240
+      ],
+      "id": "78fe5101-1d9a-4cf9-bb2a-a6ffe755691a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UkAM1mnTrrdQCJtP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "146d5a1b-1b15-43c2-b508-a28b0058d0b4",
+              "name": "Resume Score",
+              "value": "={{ $json.score }}",
+              "type": "string"
+            },
+            {
+              "id": "70eb65ca-81b4-49f9-95a0-0f23dc1b7c37",
+              "name": "Score Rationale",
+              "value": "={{ $json.rationale }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        32
+      ],
+      "id": "207028b3-b95f-4e71-ade8-2bfdbf33c972",
+      "name": "Resume review"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = [\n  {\n    \"output\": \"Score: 65\\nRationale: The resume showcases strong GenAI project experience using transformer architectures and robust AI/ML engineering skills, but lacks explicit experience in AgenticAI.\"\n  }\n];\n\nconst text = data[0].output;\n\n// Extract Score\nconst scoreMatch = text.match(/Score:\\s*(\\d+)/);\nconst score = scoreMatch ? scoreMatch[1] : null;\n\n// Extract Rationale\nconst rationaleMatch = text.match(/Rationale:\\s*(.+)/);\nconst rationale = rationaleMatch ? rationaleMatch[1].trim() : null;\n\nreturn { score, rationale };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        48
+      ],
+      "id": "0eef2938-9213-48e8-a41a-546a51dffefc",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json[\"Sytem Prompt \"] }}\n{{ $json[\"User prompt \"] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        112
+      ],
+      "id": "6dc3ace0-d656-458f-a0cf-8506da27448a",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ba7f0a8-2f8f-4c40-9bc6-e2a8c38bec79",
+              "name": "Sytem Prompt ",
+              "value": "You are a specialized Recruitment Email Agent. Your sole task is to generate the HTML body for a client notification email. The tone must be professional, concise, and focused on enabling a quick decision. You must use the provided data to create a summary table and include the EXACT HTML for the Accept and Reject action buttons. DO NOT include any introductory or concluding text outside of the HTML body tags.",
+              "type": "string"
+            },
+            {
+              "id": "0de95ac2-7725-4421-bafd-216594f36898",
+              "name": "User prompt ",
+              "value": "=Generate the full HTML content for the email body.\n\nClient Name: {{ $('Client Info').item.json.Name }}\nJob Title: {{ $('Client Info').item.json[\"Role Needed\"] }}\nCandidate Name: {{ $('Seeker Info').item.json.Name }}\nCandidate Email: {{ $('Seeker Info').item.json.Email }}\nCandidate Resume Link: {{ $('Seeker Info').item.json[\"Resume \"] }}\nScore: {{ $json[\"Resume Score\"] }}\nRationale: {{ $json[\"Score Rationale\"] }}\nDate Applied: {{ $('Seeker Info').item.json[\"Date \"] }}\nPhotograph: {{ $('Seeker Info').item.json.Photo }}\n\nUse the following style guide:\n\n1. Start with a greeting, e.g., \"Dear [Client Name],\"\n2. Present the candidate summary in a clean, professional HTML table or cards/divs for mobile responsiveness.\n3. Highlight the Score prominently (green for 75+, yellow for 50–74, red for below 50).\n4. Include the candidate photograph as a clickable link.\n5. **CRITICAL:** Include the EXACT HTML for the Accept and Reject buttons at the end. Use a clean, professional button style with a clear call-to-action. The buttons should link to the following URLs:\n\n   Accept Button URL: \n   https://rudra3404.app.n8n.cloud/webhook/client-decision?action=accept&job_id={{ $('GroupById').item.json.JobID }}&seeker_id={{ $('Seeker Info').item.json[\"Seeker ID\"] }}\n\n   Reject Button URL: \n   https://rudra3404.app.n8n.cloud/webhook/client-decision?action=reject&job_id={{ $('GroupById').item.json.JobID }}&seeker_id={{ $('Seeker Info').item.json[\"Seeker ID\"] }}\n\nInclude buttons in HTML like this:\n\n<a href=\"ACCEPT_URL\" style=\"background-color:#10b981;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;margin-right:10px;display:inline-block;\">Accept</a>\n<a href=\"REJECT_URL\" style=\"background-color:#ef4444;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;display:inline-block;\">Reject</a>\n\nReplace `ACCEPT_URL` and `REJECT_URL` with the actual dynamic URLs above. Ensure all dynamic fields are correctly filled using the n8n expressions.\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        32
+      ],
+      "id": "50c877ce-01e1-4c87-be8f-530b6c179db9",
+      "name": "user prompt"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        320
+      ],
+      "id": "dfc2cb5e-77be-4c75-9629-b21f4625919d",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UkAM1mnTrrdQCJtP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Client Info').item.json.Email }}",
+        "subject": "=Application for  {{ $('Client Info').item.json[\"Role Needed\"] }} In {{ $('Client Info').item.json.Company }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1504,
+        112
+      ],
+      "id": "0e6334f6-186d-45ba-9642-569abed6db64",
+      "name": "Send a message",
+      "webhookId": "b314572c-4125-47c0-84d2-f7778e46a3db",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nzb8vLlqLNFxLJ91",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1836554641,
+          "mode": "list",
+          "cachedResultName": "The 'Pending Applications' Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1836554641"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job ID": "={{ $json.JobID }}",
+            "Client Notified": "TRUE"
+          },
+          "matchingColumns": [
+            "Job ID"
+          ],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Application Date",
+              "displayName": "Application Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Client Notified",
+              "displayName": "Client Notified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -192,
+        -128
+      ],
+      "id": "068a1f9d-f5f2-49b6-9a34-3b94d25f3b3b",
+      "name": "Update client notification",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Pending Application",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Info": {
+      "main": [
+        [
+          {
+            "node": "Seeker Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seeker Info": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pending Application": {
+      "main": [
+        [
+          {
+            "node": "De-duplicator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GroupById": {
+      "main": [
+        [
+          {
+            "node": "Update client notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "De-duplicator": {
+      "main": [
+        [
+          {
+            "node": "GroupById",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Resume review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume review": {
+      "main": [
+        [
+          {
+            "node": "user prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "user prompt": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update client notification": {
+      "main": [
+        [
+          {
+            "node": "Client Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cded8398-9dfd-46ff-8a8b-30a899a90e5d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "cEsk0wH67JX6Jm3f",
+  "tags": []
+}

@@ -1,0 +1,146 @@
+{
+  "name": "JobAgent - 3",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "5791ca6e-5e19-4fdb-94f9-bbdfa5562ecc",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -544,
+        -192
+      ],
+      "id": "89049536-f139-4f3b-8520-7529c28ea43f",
+      "name": "Webhook",
+      "webhookId": "5791ca6e-5e19-4fdb-94f9-bbdfa5562ecc"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Application Submitted</title>\n  <style>\n    body {\n      font-family: 'Segoe UI', Arial, sans-serif;\n      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);\n      color: #333;\n      text-align: center;\n      padding: 60px 20px;\n      margin: 0;\n    }\n    .card {\n      background: #fff;\n      border-radius: 16px;\n      box-shadow: 0 8px 25px rgba(0,0,0,0.1);\n      display: inline-block;\n      padding: 40px 50px;\n      max-width: 500px;\n      animation: fadeIn 0.8s ease-in-out;\n    }\n    .checkmark {\n      font-size: 64px;\n      color: #4CAF50;\n      margin-bottom: 20px;\n      animation: pop 0.4s ease;\n    }\n    h1 {\n      font-size: 26px;\n      color: #2e7d32;\n      margin-bottom: 10px;\n    }\n    p {\n      font-size: 16px;\n      line-height: 1.6;\n      color: #555;\n      margin-bottom: 20px;\n    }\n    @keyframes fadeIn {\n      from { opacity: 0; transform: translateY(20px); }\n      to { opacity: 1; transform: translateY(0); }\n    }\n    @keyframes pop {\n      0% { transform: scale(0.8); opacity: 0.3; }\n      100% { transform: scale(1); opacity: 1; }\n    }\n    .footer {\n      font-size: 14px;\n      color: #777;\n      margin-top: 25px;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"checkmark\">✅</div>\n    <h1>Application Submitted Successfully!</h1>\n    <p>Thank you for applying, <strong></strong>.<br>\n    Your application has been received successfully.</p>\n    <p>We’ll review your profile and get back to you soon. Wishing you the best of luck 🍀</p>\n    <div class=\"footer\">— JobAgent Team</div>\n  </div>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -80,
+        -80
+      ],
+      "id": "0825173d-d66a-4c03-b342-2da212adefb5",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1836554641,
+          "mode": "list",
+          "cachedResultName": "The 'Pending Applications' Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1836554641"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job ID": "={{ $json.query.job_id }}",
+            "Seeker ID": "={{ $json.query.seeker_id }}",
+            "Application Date": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Application Date",
+              "displayName": "Application Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        -112
+      ],
+      "id": "3f4642e8-6bcd-4408-a206-915315a4e19f",
+      "name": "The Pending Application Node",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "The Pending Application Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "The Pending Application Node": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1fd76000-77b1-4c82-b099-f12ac3ab0b5d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "XZaSOgTSlavQ0ek7",
+  "tags": []
+}

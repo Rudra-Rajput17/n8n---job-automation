@@ -1,0 +1,784 @@
+{
+  "name": "JobAgent - 6",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -448,
+        -96
+      ],
+      "id": "3631cd0b-fd32-48a7-953b-4779af5729c2",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Action }}",
+                    "rightValue": "accept",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "53ccd95e-5772-44db-8afb-b47469427395"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e80510ff-2385-4392-b51e-25b66f31ee42",
+                    "leftValue": "={{ $json.Action }}",
+                    "rightValue": "reject",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -16,
+        -96
+      ],
+      "id": "5af240a3-bb56-47f0-a731-3dc580a696fd",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892290766,
+          "mode": "list",
+          "cachedResultName": "Client Decision",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=892290766"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Seeker Notified"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        -96
+      ],
+      "id": "99cf1051-cd36-4443-b336-0e9b8cca3c3d",
+      "name": "Client decision",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Seeker ID",
+              "lookupValue": "={{ $json[\"Seeker ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -336
+      ],
+      "id": "aaefce5b-3ed8-4a7a-9a12-617e8f637d0a",
+      "name": "seeker info",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8b2e7ac-f8ea-465a-a632-389a3027e45e",
+              "name": "Seeker Id",
+              "value": "={{ $('seeker info').item.json[\"Seeker ID\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "fd5c164e-3481-4316-9b8c-f5ddf193859a",
+              "name": "Name",
+              "value": "={{ $('seeker info').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "98d830fb-45e4-4035-8232-2b487260d044",
+              "name": "Date",
+              "value": "={{ $('seeker info').item.json[\"Date \"] }}",
+              "type": "string"
+            },
+            {
+              "id": "c4a1816c-ed98-4545-8bb2-de0ad9a8c40a",
+              "name": "Company ",
+              "value": "={{ $json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "a5fcf4fe-2aff-48f0-a7e9-a7779b1afc47",
+              "name": "Job Role",
+              "value": "={{ $json[\"Role Needed\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -320
+      ],
+      "id": "8a388376-e35d-411d-85da-5639171436cb",
+      "name": "acceptance"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create an acceptance email for Name = {{ $json.Name }} , Seeker_Id ={{ $json[\"Seeker Id\"] }} . The seeker has been selected for Job Role ={{ $json[\"Job Role\"] }} in company = {{ $json[\"Company \"] }}. The primary contact note must be: 'The hiring manager will contact you within 3-5 business days to discuss next steps and scheduling.' Make the email feel personalized and exciting.\n[NOTE : THE APPLICATION WAS APPLIED ON {{ $json.Date }},\nTHIS IS NOT A OFFER LETTER ITS A INTERVIEW LETTER THE CANDIDATE IS SELECTED FOR THE INTERVIEW NOT FOR THE JOB]",
+        "options": {
+          "systemMessage": "Act as a warm, professional HR agent writing an acceptance letter. Your output must be the full HTML body of a congratulatory email, styled with modern HTML/CSS. Use a positive and encouraging tone. Do not include any text, headers, or footers outside the main HTML body tags."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        -320
+      ],
+      "id": "7a333a97-80f4-4528-99e6-8ab095910f02",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -144
+      ],
+      "id": "23629995-305f-468c-9f27-69ad43fb9295",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UkAM1mnTrrdQCJtP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('seeker info').item.json.Email }}",
+        "subject": "INVITATION FOR INTERVIEW!!",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1184,
+        -320
+      ],
+      "id": "525e4421-aff0-4872-8107-02d015e1ca7e",
+      "name": "Send a message",
+      "webhookId": "40f05124-5190-4189-8c6e-f7f5f3915553",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nzb8vLlqLNFxLJ91",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1414771228,
+          "mode": "list",
+          "cachedResultName": "Seekers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=1414771228"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Seeker ID",
+              "lookupValue": "={{ $json[\"Seeker ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -32
+      ],
+      "id": "a48bc0a2-2aad-41d2-9d82-e79165dc170f",
+      "name": "seeker info1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8b2e7ac-f8ea-465a-a632-389a3027e45e",
+              "name": "Seeker Id",
+              "value": "={{ $('seeker info').item.json[\"Seeker ID\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "fd5c164e-3481-4316-9b8c-f5ddf193859a",
+              "name": "Name",
+              "value": "={{ $('seeker info').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "98d830fb-45e4-4035-8232-2b487260d044",
+              "name": "Date",
+              "value": "={{ $('seeker info').item.json[\"Date \"] }}",
+              "type": "string"
+            },
+            {
+              "id": "c4a1816c-ed98-4545-8bb2-de0ad9a8c40a",
+              "name": "Company ",
+              "value": "={{ $json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "a5fcf4fe-2aff-48f0-a7e9-a7779b1afc47",
+              "name": "Job Role",
+              "value": "={{ $json[\"Role Needed\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        112
+      ],
+      "id": "186d41c8-5b0e-40bf-a577-112b2bc0e014",
+      "name": "acceptance1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create an REJECTION email for Name = {{ $json.Name }} , Seeker_Id ={{ $json[\"Seeker Id\"] }} . The seeker has been rejected for Job Role ={{ $json[\"Job Role\"] }} in company = {{ $json[\"Company \"] }}. Make the email feel personalized and motivated.\n[NOTE : THE APPLICATION WAS APPLIED ON {{ $json.Date }},\nMOTIVATE THE CANDIDATE WITH YOUR WORDS TO WORK HARD]",
+        "options": {
+          "systemMessage": "Act as a warm, professional HR agent writing an rejection letter. Your output must be the full HTML body of a congratulatory email, styled with modern HTML/CSS. Use a positive and encouraging tone. Do not include any text, headers, or footers outside the main HTML body tags."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        912,
+        96
+      ],
+      "id": "5bd5f23e-106a-4158-8cbb-be8fc63f0e55",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        832,
+        304
+      ],
+      "id": "cb740a42-30cb-437b-9f93-5d0f2def196e",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UkAM1mnTrrdQCJtP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Client ID",
+              "lookupValue": "={{ $('Client decision').item.json[\"Job ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        -320
+      ],
+      "id": "27f6c1c8-9476-4965-9429-a7df9be02491",
+      "name": "client info",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('seeker info1').item.json.Email }}",
+        "subject": "BETTER LUCK NEXT TIME",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1312,
+        112
+      ],
+      "id": "9f1f562f-8e86-4d97-8857-ba3c088af551",
+      "name": "Send a message1",
+      "webhookId": "40f05124-5190-4189-8c6e-f7f5f3915553",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nzb8vLlqLNFxLJ91",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Client ID",
+              "lookupValue": "={{ $('Client decision').item.json[\"Job ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        16
+      ],
+      "id": "90b94c65-c9cb-4c00-9d9b-745892161952",
+      "name": "client info1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892290766,
+          "mode": "list",
+          "cachedResultName": "Client Decision",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=892290766"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Seeker ID": "={{ $('acceptance').item.json[\"Seeker Id\"] }}",
+            "Seeker Notified": "TRUE"
+          },
+          "matchingColumns": [
+            "Seeker ID"
+          ],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Seeker Notified",
+              "displayName": "Seeker Notified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1392,
+        -320
+      ],
+      "id": "7568c39b-b893-44d0-ab82-30bc466b2f34",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Client decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client decision": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "seeker info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "seeker info1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "seeker info": {
+      "main": [
+        [
+          {
+            "node": "client info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "acceptance": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "seeker info1": {
+      "main": [
+        [
+          {
+            "node": "client info1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "acceptance1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "client info": {
+      "main": [
+        [
+          {
+            "node": "acceptance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "client info1": {
+      "main": [
+        [
+          {
+            "node": "acceptance1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ff3c7f07-726b-4144-a401-3e84b5705fff",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "7LgEhxIigIZjTV1y",
+  "tags": []
+}

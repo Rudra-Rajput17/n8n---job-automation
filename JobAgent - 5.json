@@ -1,0 +1,157 @@
+{
+  "name": "JobAgent - 5",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "client-decision",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -432,
+        -80
+      ],
+      "id": "c0185152-7a0f-4190-ba08-07688ad71229",
+      "name": "Decison Webhook",
+      "webhookId": "5e8732f8-d416-44e0-bac6-6110179d0c22"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU",
+          "mode": "list",
+          "cachedResultName": "Job Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892290766,
+          "mode": "list",
+          "cachedResultName": "Client Decision",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QWBAX2MykvvYuBX9U7DUJP7pwcShOfFVpk7B9Xql6JU/edit#gid=892290766"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Seeker ID": "={{ $json.query.seeker_id }}",
+            "Action": "={{ $json.query.action }}",
+            "Timestamp": "={{ $now }}",
+            "Job ID": "={{ $json.query.job_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seeker ID",
+              "displayName": "Seeker ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -224,
+        -80
+      ],
+      "id": "10748370-de8a-4d8d-a292-4959bd921f65",
+      "name": "Decision",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KIgmiVtJUWfMmFcn",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!DOCTYPE html>\n\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Response Registered</title>\n<style>\nbody {\nfont-family: 'Inter', Arial, sans-serif;\nbackground: linear-gradient(135deg, #f0f4f8, #e0e7ee);\ncolor: #333;\ntext-align: center;\npadding: 40px 20px;\nmargin: 0;\ndisplay: flex;\njustify-content: center;\nalign-items: center;\nmin-height: 100vh;\n}\n.card {\nbackground: #ffffff;\nborder-radius: 12px;\nbox-shadow: 0 10px 30px rgba(0,0,0,0.15);\npadding: 40px 30px;\nmax-width: 450px;\nwidth: 90%;\nborder-top: 5px solid #10b981; /* Tailwind Emerald 500 */\n}\n.icon {\nfont-size: 48px;\ncolor: #10b981;\nmargin-bottom: 20px;\nanimation: pulse 1.5s infinite;\n}\nh1 {\nfont-size: 24px;\ncolor: #1f2937;\nmargin-bottom: 10px;\n}\np {\nfont-size: 16px;\nline-height: 1.6;\ncolor: #4b5563;\nmargin-bottom: 25px;\n}\n.message-strong {\nfont-weight: 600;\ncolor: #065f46;\n}\n@keyframes pulse {\n0% { transform: scale(1); opacity: 1; }\n50% { transform: scale(1.05); opacity: 0.9; }\n100% { transform: scale(1); opacity: 1; }\n}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<div class=\"icon\">✅</div>\n<h1>Response Registered Successfully!</h1>\n<p>Your decision has been logged immediately.</p>\n<p class=\"message-strong\">The candidate will be notified about your action soon.</p>\n</div>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "dd8bcdca-7c13-45b7-a529-6450e8bf9de6",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Decison Webhook": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f0ef66a3-9602-40cb-a35d-aea5621452d8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5d60fa9b28c215f0eb0686a061b41cd3961c8acb904ac8e1f50556fdcfdef64"
+  },
+  "id": "4qY7cNi9GmLAohy3",
+  "tags": []
+}
