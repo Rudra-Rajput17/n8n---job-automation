@@ -21,6 +21,6 @@ This project automates the process of connecting job seekers with job providers 
 ---
 
 ## 🛠️ How to Use
-1. Import `job_automation_workflow.json` into your n8n instance.
+1. Import all 6 workflows into your n8n instance.
 2. Set up your environment variables:
 
